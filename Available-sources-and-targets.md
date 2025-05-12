@@ -1,6 +1,6 @@
 ## 🎭 Source Types
 
-All sources can have the `"cache-expiration"` parameter, which adds a caching layer to that specific source. This value is in milliseconds and is not present by default. The option is useful when you have multiple sources with different restrictions.
+All sources can have the `"cache-expiration"` parameter, which adds a caching layer to that specific source. This value is in milliseconds and is not present by default. The option is useful when you have multiple sources with different restrictions. You can also use the "cache-failure" option to enable caching even on failure. It is important to note that even if you set the cache to 1 millisecond and "cache-failure" to false, the last value will be used in case of failure.
 
 ### 🏓PING
 
