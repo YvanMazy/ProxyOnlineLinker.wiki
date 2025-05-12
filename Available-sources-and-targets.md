@@ -25,7 +25,7 @@ This type of source performs a MOTD ping request to a target server and retrieve
 
 ### 💾REDIS
 
-This source type uses Redis to aggregate the online players from multiple servers. **It is the most recommended system for server networks.** To work properly, the broadcasting mode must be enabled on the servers that hold the player data.
+This source type uses Redis to aggregate online players from multiple servers. **This is the most recommended system for server networks.** To work properly, broadcasting mode must be enabled on the servers hosting the players and use REDIS as the type.
 
 ```yaml
     - type: "REDIS"
