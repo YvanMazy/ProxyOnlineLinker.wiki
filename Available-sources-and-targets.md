@@ -1,0 +1,51 @@
+## 🎭 Source Types
+
+All sources can have the `"cache-expiration"` parameter, which adds a caching layer to that specific source. This value is in milliseconds and is not present by default. The option is useful when you have multiple sources with different restrictions.
+
+### 🏓PING
+
+This type of source performs a MOTD ping request to a target server and retrieves the displayed number of online players. It is the easiest source to set up as it requires no prior installation.
+
+```yaml
+    - type: "PING"
+      # Hostname of the server to ping. (required)
+      host: "localhost"
+      # Port of the server to ping. (default: 25565)
+      port: 25566
+      # Timeout for the ping in milliseconds. (default: 5000)
+      timeout: 5000
+      # Protocol version number. 759 = 1.20.4. (default: 759)
+      protocol: 759
+      # Configure a proxy for the request. (optional)
+      proxy:
+        type: "SOCKS"
+        host: "127.0.0.1"
+        port: 1234
+```
+
+### 💾REDIS
+
+This source type uses Redis to aggregate the online players from multiple servers. **It is the most recommended system for server networks.** To work properly, the broadcasting mode must be enabled on the servers that hold the player data.
+
+```yaml
+    - type: "REDIS"
+      # Redis key or channel that stores the count.
+      set-key: "proxyonlinelinker:online"
+```
+
+## 📡 Target Types
+
+### 💾REDIS
+
+This target type uses Redis to store the number of connected players on the server.
+
+```yaml
+    - type: "REDIS"
+      # Redis key or channel that stores the count.
+      set-key: "proxyonlinelinker:online"
+      # Identifier for this server inside the network.
+      server-id: "lobby1"
+      # Key time-to-live in seconds; use 0/negative to disable expiry.
+      # Expiration is important so that in case of a crash, the counter is reset.
+      expire-seconds: 60
+```
