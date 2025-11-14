@@ -33,6 +33,14 @@ This source type uses Redis to aggregate online players from multiple servers. *
       set-key: "proxyonlinelinker:online"
 ```
 
+### 📍SELF
+
+This type of data source allows you to retrieve the number of connected users on the current instance. It is typically used in conjunction with other sources.
+
+```yaml
+    - type: "SELF"
+```
+
 ## 📡 Target Types
 
 ### 💾REDIS
