@@ -41,6 +41,15 @@ This type of data source allows you to retrieve the number of connected users on
     - type: "SELF"
 ```
 
+### 🔧FIXED
+
+This source makes it possible to define a fixed, arbitrary value. In principle, this source should not be used, but it may be useful for debugging purposes or for stylistic reasons (e.g. 12345).
+
+```yaml
+    - type: "FIXED"
+      value: 20
+```
+
 ## 📡 Target Types
 
 ### 💾REDIS
